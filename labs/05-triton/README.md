@@ -167,9 +167,9 @@ I1216 14:36:01.963987 1 http_server.cc:421] "Started Metrics Service at 0.0.0.0:
 {"name":"text_output","datatype":"BYTES","data":["Sure! Three of the most famous and well-known planets in our solar system are: ..."]}
 
 === Metrics on port 8002 ===
-nv_inference_request_success{model="qwen",version="1"} 3
-nv_inference_count{model="qwen",version="1"} 3
-nv_inference_exec_count{model="qwen",version="1"} 3
+nv_inference_request_success{model="qwen",version="1"} 2
+nv_inference_count{model="qwen",version="1"} 2
+nv_inference_exec_count{model="qwen",version="1"} 2
 ```
 🔍 Two ways to call the same model:
 - **`/generate`**: simple JSON, the keys match the input names (`text_input`, `max_tokens`). Made for text generation.
@@ -177,7 +177,7 @@ nv_inference_exec_count{model="qwen",version="1"} 3
 
 🔍 See the repository Triton built:
 ```bash
-kubectl -n llm-lab exec deploy/triton -- ls -R /model_repository
+kubectl -n llm-lab exec deploy/triton -- ls -R //model_repository   # // stops Git Bash on Windows from rewriting the path
 ```
 
 ### Step 3: Cleanup 🧹
